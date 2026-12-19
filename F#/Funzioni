@@ -2,9 +2,14 @@
 sintassi du una funzione 
 
 ```fsharp
+// dichiarazione di una funzione raddoppia con un parametro di input
 let raddoppia (x:int) : int = x * 2
+// per i parametri del dominio , il compilatore riconosce il tipo di dato e non inporta dichiararlo
+// i parametri di input non vengono racchiusi fra parentesi
+// let raddoppia x = x * 2
+
+
 ```
-spesso le funzioni riconoscono il tipo di dato (inferenza) e non importa definirlo
 se lo stato di una funzione si utilizza l indentazione
 nopn viene mai usato il return
 ```fsharp
