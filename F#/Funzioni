@@ -1,5 +1,5 @@
-##Funzioni
-sintassi du una funzione 
+## Funzioni
+sintassi di una funzione 
 
 ```fsharp
 // dichiarazione di una funzione raddoppia con un parametro di input
@@ -7,9 +7,8 @@ let raddoppia (x:int) : int = x * 2
 // per i parametri del dominio , il compilatore riconosce il tipo di dato e non inporta dichiararlo
 // i parametri di input non vengono racchiusi fra parentesi
 // let raddoppia x = x * 2
-
-
 ```
+
 il corpo dellla funzione si utilizza l indentazione, non viene usatio le graffe {}
 non viene mai usato il return, è l ultima riga
 
@@ -30,16 +29,11 @@ let calculateTotal () =
 ```
 
 
-*Unit
+## Unit
 Il tipo unit indica l'assenza di un valore specifico
 Possiede un unico valore possibile, scritto come una coppia di parentesi tonde: ()
 Nelle firme delle funzioni, viene indicato con il nome del tipo: unit
 Nel codice, viene utilizzato il valore letterale: ()
-
-
-
-La funzione deve essere indentato pe
-
 
 
 r delineare il proprio scope
