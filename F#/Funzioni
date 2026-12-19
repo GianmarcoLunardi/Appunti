@@ -20,13 +20,14 @@ let calculateTotal (customer:Customer) (spend:decimal) : decimal =
         then (spend * 0.1M) else 0.0M
     let total = spend - discount
     total    //esegue la funzione return
-```fsharp
+```
+
 dichiarazione di una funzione con ritorno Unit equivalente Void
 
 ```fsharp
 let calculateTotal () =
     printfn "[ERRORE] %s" msg
-```fsharp
+```
 
 
 *Unit
