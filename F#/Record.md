@@ -1,6 +1,7 @@
 # Dichiarazione 
 -
 -I campi possono essere scritti su un'unica riga separati da punti e virgola o su righe separate per una migliore leggibilità
+tipo di dato immutabile per definizione
 
 ```fsharp
 
