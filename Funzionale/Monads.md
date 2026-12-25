@@ -50,10 +50,12 @@ Caso di una collezione ha funziona equivalentemente a .Select
 
 ** Funzione Binding 
 
-prende una funzione la applica ai volori del contenitore, ottine il codominio del valore primitivo
-Map: (C<T>, T->R) -> R    dove C<T> rispetto a Map non restituisce C<R>
-Esempio : ho una collezione di numeri gli applico una funzione (x)->x*2 ottine un altra collezione ce contiene il doppio dei valori.
-Bind: (M<T>,T -> M<U>)-> M<U> applica una funzione T -> M<U>, e restituisce .
+prende una funzione che restituisce già un contenitore, la applica al valore interno e non aggiunge un secondo contenitore
+Map:  (C<T>, T -> R)    -> C<R>    la funzione restituisce un valore, Map lo rimette nel contenitore
+Bind: (C<T>, T -> C<R>) -> C<R>    la funzione restituisce già un contenitore, Bind lo lascia così
+Tutte e due restituiscono sempre un contenitore. Per tirare fuori il valore si usa Match o GetOrElse
+Esempio di Map: ho una collezione di numeri, gli applico la funzione x => x*2 e ottengo un altra collezione che contiene il doppio dei valori.
+Esempio di Bind: Some(6) con una funzione che restituisce Some(3) dà Some(3). Con Map darebbe Some(Some(3)).
 
 
 

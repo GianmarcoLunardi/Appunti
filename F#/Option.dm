@@ -9,6 +9,6 @@ let valoreAssente = None           // Assegna l'assenza di valore
 mentre il Result<>
 
   // Dichiarazione del tipo Result con due parametri generici
-type Result<TSuccess, TFailure> =
+type Result<'TSuccess, 'TFailure> =
     | Ok of 'TSuccess
     | Error of 'TFailure

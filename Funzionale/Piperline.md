@@ -6,7 +6,7 @@ Usa Map quando la funzione di trasformazione non può fallire (es. cambiare un f
 
 Per concatenare le funzioni si utilizza bind
 Usa Bind quando anche la funzione successiva restituisce un Either o un Option (evita di avere un Either<Error, Either<Error, Success>>).
-Mentre si utilizza il map, per ottenere un tipo base , un valore finale
+Map e Bind restituiscono sempre un contenitore. Per ottenere un tipo base, un valore finale, si utilizza Match
 
 Es: di approccio dunzionale con uno schema funzionale
 ```csharp

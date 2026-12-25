@@ -1,13 +1,13 @@
 ## Collezioni
 # Le list sono immutabili
-# Le liste sono mutabili
+# Gli array sono mutabili
 # Le sequenze sono lezzy load
 dichiarazione: let numeri = [1; 2; 3]
 ```fsharp
-Lista = [1; 2; 3 ]
-Array = [| 1; 2; 3 |]
+let lista = [1; 2; 3]
+let numeriArray = [| 1; 2; 3 |]
 // gli array essendo sequnenze di celle di meria , hanno un calcolo veloce dell elemento centrale
-Es: Array.[0]
+let primo = numeriArray.[0]
 let seqInfinita = seq { 1 .. 1000 }
 ```
 Per lavorare tranquillamente sulle strutture dati sono stuziate delle funzioni

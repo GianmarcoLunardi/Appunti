@@ -11,10 +11,10 @@ fun x y ->x+y
 ```fsharp
 let  somma (a) = a+3
 // oppure
-let somma = (a)->a+1
+let somma = fun a -> a + 3
 // dichiarare una funzione che orende due paramentri poi li stampa con l interpolation strin
-let scrivi (a:int) (b:int) :string
-$"{a} e {b}""
+let scrivi (a:int) (b:int) : string =
+    $"{a} e {b}"
 
 ```
 ## Option
@@ -33,4 +33,4 @@ let calcoloComplesso =
     |> Option.bind (fun x -> divisioneSicura x 0.0) // Prova a dividere per zero
 ```
 
-in questo laso la piperline restitutisce null in quanto una funzione è null
+in questo laso la piperline restitutisce None in quanto una funzione restituisce None
