@@ -1,7 +1,7 @@
 ##Strutture o Monads
 contenitore (un wrapper) per un _valore o collezione_. Questo contenitore non si limita a tenere il valore, ma definisce delle regole su come elaborarlo.
 
-**ci cono associate delle funzioni che rappresentano funzioni asincrone**
+**ci sono associate delle funzioni per lavorare sul valore interno: Map, Bind, Match. Solo Task<T> riguarda le operazioni asincrone**
 
 Sono monad
 Operazioni Asyncrone :
@@ -68,7 +68,7 @@ Funzione Return: prende un (o più valorei) tipo primitivo e lo incapsula dentro
 
 Pricipi:
 Associativo, se abbiamo una catena di funzioni annidate appplicate a un contenitore, qualunque si l  ordine di easecuzioni il risualtato non cambia
-Identita Se associamo una funzione al valore ci un contenitore
+Identita: se metto un valore in un contenitore con Return e poi faccio Bind con f, ottengo f(valore). Se faccio Bind con Return, il contenitore resta uguale
 
 **Librerie**
 _LanguageExt_ : contine Option<t> Either<T>
@@ -82,76 +82,78 @@ Es:
 
 `#0969DA`
 ```
-Maybe<int> contenitore = new Maybe<int>(5);
-if contenitore.HasValue then Console.WriteLine(Contenitore.value);
+Maybe<int> contenitore = Maybe<int>.Some(5);
+if (contenitore.HasValue) Console.WriteLine(contenitore.GetOrElse(0));
 ```
 
 La discussione continua a pagina 95
 
-Agiunta di altre metodi 
-Funzione map Map: C<T> ->  C<R>   dove  R=f(T)
-La funzione map funziona su monad che contengono singoli oggetti
-La funzione select si può applicare su Ienumerable
-Questa funzione consente di avere altri contenitori, o meglio la concatenazione di funzioni
-```
-Maybe<T> Map(FUNCT<T,Maybe<R>> f) {
-Maybe<T>.HasValue: Maybe.Some(f(T).value)) ? Maybe<R>.HasValue=false:
-}
-```
-Funzione  Bind
-Prene il calore del contenitore in T se ha un volare fitorna f(T) nel caso non ha voalore ritorna il valore Maybe<T>.None
-```
-Funzione  Bind: C<T> ->  f(T)
+Aggiunta di altri metodi
 
-Maybe<T> Map(FUNCT<T,Maybe<R>> f) {
-Maybe<T>.HasValue: f(T).value)) ? Maybe<R>.None:
-}
-```
-Funzione  GetOfElse
-Prene il calore del contenitore in T se ha un volare fitorna f(T) nel caso non ha voalore ritorna Di Default
-```
-Funzione map Bind: C<T> ->  O 
-Maybe<T> GetOfElse(T : DefaultValue) {
-Maybe<T>.HasValue: f(T).value)) ? DefaultValue:
-}
-```
+**Map**: (C<T>, T -> R) -> C<R>
+se c'è un valore gli applica la funzione e rimette il risultato nel contenitore, altrimenti restituisce None
+Sulle collezioni IEnumerable si usa Select
 
-Esempio dell utilizzao dei maìonad
-```
-public Maybe<double> Divide (int nummeratore, int denomunitaore){
-donominatore == 0? returno Naybe.None : return Maybe.Sone( (double)numeratore/denominatore);
-}
-```
-Esempio di utilizzo delle funzioni Contenitore
-```
-Maybe<int> numero = new Maybe<int>.Some(5);
-// aggingo una funzione 
-Maybe<int> Reusult = numero.Map(x=>x+3);
-Consol.Writeline (Result.GetOrElse(10)) //output è 8
-```
-Utilizzo del bing
-```
-public record Pesona
+**Bind**: (C<T>, T -> C<R>) -> C<R>
+se c'è un valore restituisce f(valore), che è già un contenitore, altrimenti restituisce None
+Permette la concatenazione di funzioni. Sulle collezioni si usa SelectMany
+
+**GetOrElse**: (C<T>, T) -> T
+se c'è un valore lo restituisce, altrimenti restituisce il valore di default
+
+```csharp
+public class Maybe<T>
 {
-  public int età {get, init}
-  public string nome {get,init}
-}
+    private readonly T _valore;
+    public bool HasValue { get; }
 
-maybe<Presona> Trova(string nome => nome=="Lucio")
-{
-//caso in cui riesce a trovare un record
-Mayve<Persona>.HasValue? new Persone {name='Lucio', eta=24} : Maybe<Persona>.None
+    private Maybe(T valore, bool hasValue) { _valore = valore; HasValue = hasValue; }
+
+    public static Maybe<T> Some(T valore) => new(valore, true);
+    public static Maybe<T> None => new(default!, false);
+
+    public Maybe<R> Map<R>(Func<T, R> f) =>
+        HasValue ? Maybe<R>.Some(f(_valore)) : Maybe<R>.None;
+
+    public Maybe<R> Bind<R>(Func<T, Maybe<R>> f) =>
+        HasValue ? f(_valore) : Maybe<R>.None;
+
+    public T GetOrElse(T valoreDefault) =>
+        HasValue ? _valore : valoreDefault;
 }
 ```
+La differenza fra Map e Bind è il Some: Map scrive Some(f(valore)), Bind scrive solo f(valore)
 
-[Result<T>()](Tresult<T>().md)
+Esempio di utilizzo delle funzioni del contenitore
+```csharp
+Maybe<int> Dividi(int a, int b) =>
+    b == 0 ? Maybe<int>.None : Maybe<int>.Some(a / b);
+
+Maybe<int> numero = Maybe<int>.Some(5);
+Maybe<int> risultato = numero.Map(x => x + 3);
+Console.WriteLine(risultato.GetOrElse(10));    // 8
+
+Console.WriteLine(Maybe<int>.Some(20).Bind(x => Dividi(x, 2)).GetOrElse(0));    // 10
+Console.WriteLine(Maybe<int>.Some(20).Bind(x => Dividi(x, 0)).GetOrElse(0));    // 0
+```
+Esempio di funzione che restituisce un Maybe
+```
+public record Persona(string Nome, int Eta);
+
+Maybe<Persona> Trova(string nome) =>
+    nome == "Lucio"
+        ? Maybe<Persona>.Some(new Persona("Lucio", 24))
+        : Maybe<Persona>.None;
+```
+
+Per Result ed Either vedi il file Eithet<t,s>().md nella stessa cartella
 
 
 
 
 Esempio che utilizza tutte le funzioni studiate
 string personName="john";
-Funct<int,int> aggiunge_uno = (p=p+1);
+Func<int,int> aggiunge_uno = p => p + 1;
 
 Per Monads composti da collezioni IEnumerable 
 si usa la funzione Select() che ha effetto simile al mapping  Esempio: [Funzionale/IEnumerable.md](./IEnumerable.md)  Funzionale/IEnumerable.md
